@@ -134,6 +134,7 @@ section.block{padding-block:96px 0}
 /* PROJECTS */
 .proj{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2);margin-bottom:28px}
 .proj + .proj{margin-top:0}
+.proj{scroll-margin-top:96px}
 .proj .vis{min-width:0;padding:32px;background:radial-gradient(120% 90% at 0% 0%,var(--tint),transparent 70%),var(--ink-3);display:flex;flex-direction:column;justify-content:center}
 .proj .info{min-width:0;padding:36px}
 .proj.flip .vis{order:2}
@@ -153,6 +154,31 @@ section.block{padding-block:96px 0}
 .ask b{color:var(--c)}
 @media (max-width:900px){.proj{grid-template-columns:1fr}.proj.flip .vis{order:0}.proj .info,.proj .vis{padding:24px}}
 
+
+
+/* featured projects + scannable cards */
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.feat{position:relative;display:flex;flex-direction:column;padding:24px 24px 20px;border-radius:22px;background:radial-gradient(120% 100% at 0% 0%,var(--tint),transparent 65%),var(--ink-2);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:transform .25s,border-color .25s}
+.feat:hover{transform:translateY(-4px);border-color:var(--c)}
+.feat .role{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.feat .nm{font-weight:800;font-size:1.15rem;margin-top:8px;line-height:1.25}
+.feat .big{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;margin-top:16px;color:var(--c)}
+.feat .what{color:var(--muted);font-size:.9rem;margin-top:6px;flex:1}
+.feat .go{margin-top:16px;font-weight:600;font-size:.88rem;color:var(--fg)}
+.feat .go span{color:var(--c)}
+.also{color:var(--muted);font-size:.9rem;margin:0 0 40px}
+.also a{color:var(--sky);text-decoration:none;font-weight:600}
+.outcome{display:flex;align-items:center;gap:16px;margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--c)}
+.outcome b{flex:none;font-family:var(--display);font-size:2rem;font-weight:800;line-height:1;color:var(--fg)}
+.outcome span{font-size:.95rem;font-weight:600;line-height:1.35}
+.tech{margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--ink);border:1px solid var(--line);font-size:.86rem;color:var(--muted);display:grid;gap:7px}
+.tech div{display:grid;grid-template-columns:76px 1fr;gap:10px}
+.tech dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:2px}
+.tech dd{margin:0}
+.tech code{font-family:var(--mono);font-size:.78rem;color:var(--fg)}
+.tech a{color:var(--sky);font-weight:600;text-decoration:none}
+.tech a:hover{text-decoration:underline}
+@media (max-width:900px){.featured{grid-template-columns:1fr}.outcome b{font-size:1.6rem}.tech div{grid-template-columns:1fr;gap:2px}}
 
 /* real project screenshots */
 .proj .vis{padding:24px}
@@ -382,71 +408,24 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
 
 <section class="block" id="projects">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p>Seven end-to-end projects: five live dashboards and two AI agents, each one you can open and try.</p></div>
+    <div class="head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p>Seven end-to-end projects: five live dashboards and two AI agents. The three strongest for each target role are first.</p></div>
 
-    <!-- Retail -->
-    <article class="proj" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
-      <div class="vis">
-        <figure class="shot"><img src="images/retail.jpg" alt="Retail & E-commerce Sales Analytics dashboard — Executive Overview page"><figcaption>Live Streamlit dashboard · Executive Overview</figcaption></figure>
-      </div>
-      <div class="info">
-        <span class="tagline">Data analytics · Python · SQL</span>
-        <h3>Retail &amp; E-commerce Sales Analytics</h3>
-        <p class="sum">An end-to-end analysis of 30 months of retail orders. Raw CSVs go in; a clean star-schema model, a five-page interactive Python dashboard and three business recommendations come out.</p>
-        <h5>What I found</h5>
-        <ul class="pts">
-          <li>Orders fell 33% in 2026 while order value held steady, so the problem is traffic, not pricing</li>
-          <li>Deep discounts erase profit: margin drops from 31% to 1% above a 20% discount</li>
-          <li>14.4% of potential sales leak through cancellations, returns and failed payments</li>
-        </ul>
-        <h5>What I did</h5>
-        <ul class="pts">
-          <li>Audited and cleaned the raw data in Python: 120 duplicates removed, missing values fixed, city names standardised</li>
-          <li>Loaded it into PostgreSQL and answered 12 business questions in SQL</li>
-          <li>Built a 5-page dashboard in Streamlit and Plotly with month, region, category and segment filters</li>
-          <li>Cross-checked every key number three ways (by hand, pandas and SQL) before reporting it</li>
-        </ul>
-        <h5>Tools</h5>
-        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">Streamlit</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
-        <div class="links">
-                    <a class="btn btn-c" href="/retail/" target="_blank" rel="noopener">View dashboard &rarr;</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- SEO agent -->
-    <article class="proj flip" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
-      <div class="vis">
-        <figure class="shot"><img src="images/seo_agent.jpg" alt="n8n workflow of the SEO Growth Agent — weekly Search Console email report"><figcaption>Real n8n workflow running on my VPS</figcaption></figure>
-      </div>
-      <div class="info">
-        <span class="tagline">AI automation · n8n</span>
-        <h3>Website SEO &amp; E-commerce Growth Agent</h3>
-        <p class="sum">A reusable n8n agent that audits any website I am authorized to work on. It checks SEO and page speed every day, saves true data to Google Sheets, emails a weekly report and proposes fixes as pull requests for a human to approve.</p>
-        <h5>What I did</h5>
-        <ul class="pts">
-          <li>Built a 27-node n8n workflow where the target website is a single setting, so it works for any site</li>
-          <li>Connected Google PageSpeed Insights and added sitemap checks, including sites that live in a subfolder</li>
-          <li>Saved every finding with the exact URLs it affects, so the report is something you can act on</li>
-          <li>Added an error-handler workflow and a weekly email report</li>
-          <li>Tested it end to end on my own demo store before pointing it at a real business</li>
-        </ul>
-        <h5>Tools</h5>
-        <div class="chips"><span class="chip">n8n</span><span class="chip">PageSpeed Insights API</span><span class="chip">Google Sheets</span><span class="chip">Gmail</span><span class="chip">GitHub</span><span class="chip">VPS hosting</span></div>
-        <div class="links">
-                    <a class="btn btn-c" href="/seo-demo/" target="_blank" rel="noopener">View demo store &rarr;</a>
-        </div>
-      </div>
-    </article>
+    <div class="featured">
+      <a class="feat" href="#auto" style="--c:#60A5FA;--tint:rgba(37,99,235,.28)"><span class="role">For Data Analyst &middot; BI &middot; Automotive</span><span class="nm">🚗 Automotive Supply Chain &amp; Quality Analytics</span><span class="big">57.8%</span><span class="what">on-time delivery from the worst supplier vs a 95% target, and $16.3M lost to poor supply</span><span class="go">See project <span>&darr;</span></span></a>
+      <a class="feat" href="#bank" style="--c:#22D3EE;--tint:rgba(34,211,238,.22)"><span class="role">For Financial Data Analyst &middot; Risk</span><span class="nm">🏦 Banking &amp; Insurance Risk Analytics</span><span class="big">61%</span><span class="what">default rate in a hidden borrower segment; a default model and 0&ndash;100 risk score</span><span class="go">See project <span>&darr;</span></span></a>
+      <a class="feat" href="#oms" style="--c:#A78BFA;--tint:rgba(108,92,231,.3)"><span class="role">For Product Manager &middot; Product Analyst</span><span class="nm">📦 OrderPulse &middot; Order Management</span><span class="big">&minus;68%</span><span class="what">out-of-stock orders in an A/B test, from a RICE-prioritized roadmap and PRD</span><span class="go">See project <span>&darr;</span></span></a>
+    </div>
+    <p class="also">Hiring for AI or automation? Start with the <a href="#agent">AI Data Analyst Agent &rarr;</a></p>
 
     <!-- Automotive -->
-    <article class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
+    <article id="auto" class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
       <div class="vis">
         <figure class="shot"><img src="images/automotive.jpg" alt="Automotive Supply Chain & Quality Analytics dashboard — Executive Overview"><figcaption>Live Streamlit dashboard · Executive Overview</figcaption></figure>
       </div>
       <div class="info">
         <span class="tagline">Supply chain · BI · SQL</span>
         <h3>Automotive Supply Chain &amp; Quality Analytics</h3>
+        <div class="outcome"><b>57.8%</b><span>on-time delivery from the worst supplier (target 95%); it caused 38 of 43 stock-out days</span></div>
         <p class="sum">Supplier delivery, quality, inventory and production analysis for 3 assembly plants and 8 suppliers, built for automotive Data Analyst and BI roles.</p>
         <h5>What I found</h5>
         <ul class="pts">
@@ -461,6 +440,11 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
         </ul>
         <h5>Tools</h5>
         <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">PostgreSQL</span><span class="chip">Streamlit</span><span class="chip">Plotly</span><span class="chip">Excel</span><span class="chip">SPC</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Public 100-SKU supply chain dataset (Kaggle) extended with automotive tables calibrated to it: 3,420 purchase orders, 3,420 inspections, 17,100 inventory days, 1,350 production days (Jan 2025 &ndash; Sep 2026)</dd></div>
+          <div><dt>Pipeline</dt><dd>Python generator &rarr; PostgreSQL (18 queries) &rarr; pandas KPIs + SPC p-chart &rarr; Streamlit (7 pages) + Excel scorecard</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/automotive-supply-chain-analytics" target="_blank" rel="noopener">github.com/sakter2618-maker/automotive-supply-chain-analytics &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
         <div class="links">
           <a class="btn btn-c" href="/automotive/" target="_blank" rel="noopener">View dashboard &rarr;</a>
                   </div>
@@ -468,13 +452,14 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
     </article>
 
     <!-- Banking -->
-    <article class="proj flip" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
+    <article id="bank" class="proj flip" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
       <div class="vis">
         <figure class="shot"><img src="images/banking.jpg" alt="Financial Risk Dashboard — Loan Default page"><figcaption>Live Streamlit dashboard · Loan Default</figcaption></figure>
       </div>
       <div class="info">
         <span class="tagline">Finance · Risk · Machine learning</span>
         <h3>Banking &amp; Insurance Risk Analytics</h3>
+        <div class="outcome"><b>61%</b><span>default rate in a &ldquo;Stressed Borrowers&rdquo; segment found with K-Means (average 12.3%)</span></div>
         <p class="sum">Loan default, customer risk segmentation, transaction anomaly detection and insurance-claim fraud signals, built for financial Data Analyst roles.</p>
         <h5>What I found</h5>
         <ul class="pts">
@@ -490,49 +475,26 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
         </ul>
         <h5>Tools</h5>
         <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">SQL</span><span class="chip">Streamlit</span><span class="chip">Plotly</span><span class="chip">Excel</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Real: 50,000 bank transactions (Kaggle) and 41,176 customers (UCI Bank Marketing). Synthetic, linked to them: 15,000 loans and 9,000 insurance claims</dd></div>
+          <div><dt>Pipeline</dt><dd>Python cleaning &rarr; SQL (15 queries) &rarr; scikit-learn: logistic regression, K-Means, Isolation Forest &rarr; Streamlit + Excel</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/banking-insurance-risk-analytics" target="_blank" rel="noopener">github.com/sakter2618-maker/banking-insurance-risk-analytics &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
         <div class="links">
           <a class="btn btn-c" href="/banking/" target="_blank" rel="noopener">View dashboard &rarr;</a>
                   </div>
       </div>
     </article>
 
-    <!-- Healthcare -->
-    <article class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
-      <div class="vis">
-        <figure class="shot"><img src="images/healthcare.jpg" alt="Healthcare Patient Analytics dashboard — executive overview"><figcaption>Live dashboard · Executive Overview</figcaption></figure>
-      </div>
-      <div class="info">
-        <span class="tagline">Healthcare · Hospital operations</span>
-        <h3>Healthcare Patient Analytics</h3>
-        <p class="sum">Admissions, hospital performance, length of stay, treatment cost, 30-day readmissions and appointment no-shows across 5 hospitals, on synthetic, de-identified patient data.</p>
-        <h5>What I found</h5>
-        <ul class="pts">
-          <li>One hospital readmits 20.8% of patients vs 13.5% at the best, and keeps them 1.1 days longer</li>
-          <li>Patients 60+ use 29.7% of all services and are readmitted 21.8% of the time</li>
-          <li>No-shows rise from 5.3% (same-day booking) to 21% when booked 30+ days ahead; SMS reminders cut them by 6 points</li>
-        </ul>
-        <h5>What I built</h5>
-        <ul class="pts">
-          <li>Python cleaning of a messy hospital export (22 logged fixes) and a PostgreSQL star schema with 18 queries</li>
-          <li>Readmissions derived with SQL window functions, matching Python exactly</li>
-          <li>An Excel cleaning workbook, a Power BI kit (DAX + theme) and a 7-page live dashboard</li>
-        </ul>
-        <h5>Tools</h5>
-        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">PostgreSQL</span><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Streamlit</span></div>
-        <div class="links">
-          <a class="btn btn-c" href="/healthcare/" target="_blank" rel="noopener">View dashboard &rarr;</a>
-        </div>
-      </div>
-    </article>
-
     <!-- Order Management Product Analytics -->
-    <article class="proj flip" style="--c:#6C5CE7;--on:#fff;--tint:rgba(108,92,231,.26)">
+    <article id="oms" class="proj" style="--c:#6C5CE7;--on:#fff;--tint:rgba(108,92,231,.26)">
       <div class="vis">
         <figure class="shot"><img src="images/oms.jpg" alt="OrderPulse order management product analytics dashboard — executive overview"><figcaption>Live dashboard · Executive Overview</figcaption></figure>
       </div>
       <div class="info">
         <span class="tagline">Product management · E-commerce operations</span>
         <h3>📦 OrderPulse <span style="font-weight:500;opacity:.7">· Order Management Product Analytics</span></h3>
+        <div class="outcome"><b>&minus;68%</b><span>out-of-stock orders after real-time inventory, proven with an A/B test (p &lt; 0.001)</span></div>
         <p class="sum">A product manager&rsquo;s view of an e-commerce order management system: where orders go wrong between checkout and the customer&rsquo;s door, what each problem costs, which fix to build first, and an A/B test to prove it. Built on 51,000 synthetic orders for a fictional auto-parts store.</p>
         <h5>What I found</h5>
         <ul class="pts">
@@ -549,6 +511,11 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
         </ul>
         <h5>Tools</h5>
         <div class="chips"><span class="chip">Product strategy</span><span class="chip">RICE</span><span class="chip">PRD &amp; user stories</span><span class="chip">A/B testing</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Streamlit</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Synthetic data for a fictional auto-parts store: 51,388 orders, 4,636 returns, 7,739 support tickets (24 months)</dd></div>
+          <div><dt>Pipeline</dt><dd>Python generator &rarr; SQL (13 queries) &rarr; pandas metrics, z-test, RICE scoring &rarr; Streamlit (8 pages) + PRD &amp; roadmap docs</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/oms-product-analytics" target="_blank" rel="noopener">github.com/sakter2618-maker/oms-product-analytics &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
         <div class="links">
           <a class="btn btn-c" href="/oms/" target="_blank" rel="noopener">View dashboard &rarr;</a>
         </div>
@@ -556,13 +523,14 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
     </article>
 
     <!-- AI Data Analyst Agent -->
-    <article class="proj" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
+    <article id="agent" class="proj flip" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
       <div class="vis">
         <figure class="shot"><img src="images/ai_agent.jpg" alt="AI Data Analyst Agent web app — answering a question with SQL and a chart"><figcaption>The agent's web app answering a question</figcaption></figure>
       </div>
       <div class="info">
         <span class="tagline">AI agent · Python · n8n</span>
         <h3>AI-Powered Data Analyst Automation Agent</h3>
+        <div class="outcome"><b>100</b><span>data quality score after automatic cleaning (from 93.7&ndash;96.8), with every fix explained</span></div>
         <p class="sum">An agent that does a data analyst&rsquo;s first day of work on any file: it cleans the data, explains every fix, scores data quality, answers business questions with SQL and writes the report.</p>
         <h5>What it does</h5>
         <ul class="pts">
@@ -573,9 +541,117 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
         </ul>
         <h5>Tools</h5>
         <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">DuckDB / SQL</span><span class="chip">Gemini API</span><span class="chip">n8n</span><span class="chip">Streamlit</span><span class="chip">Docker</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Tested on a 110,000-row retail dataset (orders, customers, payments); works on any CSV or Excel upload</dd></div>
+          <div><dt>Pipeline</dt><dd>Upload &rarr; pandas cleaning + quality score &rarr; Gemini writes read-only SQL &rarr; DuckDB &rarr; report &rarr; n8n e-mail &middot; Docker</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/ai-data-analyst-agent" target="_blank" rel="noopener">github.com/sakter2618-maker/ai-data-analyst-agent &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
         <div class="links"><a class="btn btn-c" href="/ai-agent/" target="_blank" rel="noopener">Try the agent &rarr;</a></div>
       </div>
     </article>
+
+    <!-- Healthcare -->
+    <article id="health" class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
+      <div class="vis">
+        <figure class="shot"><img src="images/healthcare.jpg" alt="Healthcare Patient Analytics dashboard — executive overview"><figcaption>Live dashboard · Executive Overview</figcaption></figure>
+      </div>
+      <div class="info">
+        <span class="tagline">Healthcare · Hospital operations</span>
+        <h3>Healthcare Patient Analytics</h3>
+        <div class="outcome"><b>20.8%</b><span>30-day readmission rate at the weakest hospital vs 13.5% at the best</span></div>
+        <p class="sum">Admissions, hospital performance, length of stay, treatment cost, 30-day readmissions and appointment no-shows across 5 hospitals, on synthetic, de-identified patient data.</p>
+        <h5>What I found</h5>
+        <ul class="pts">
+          <li>One hospital readmits 20.8% of patients vs 13.5% at the best, and keeps them 1.1 days longer</li>
+          <li>Patients 60+ use 29.7% of all services and are readmitted 21.8% of the time</li>
+          <li>No-shows rise from 5.3% (same-day booking) to 21% when booked 30+ days ahead; SMS reminders cut them by 6 points</li>
+        </ul>
+        <h5>What I built</h5>
+        <ul class="pts">
+          <li>Python cleaning of a messy hospital export (22 logged fixes) and a PostgreSQL star schema with 18 queries</li>
+          <li>Readmissions derived with SQL window functions, matching Python exactly</li>
+          <li>An Excel cleaning workbook, a Power BI kit (DAX + theme) and a 7-page live dashboard</li>
+        </ul>
+        <h5>Tools</h5>
+        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">PostgreSQL</span><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Streamlit</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Synthetic, de-identified data: 14,000 patients, 21,723 admissions, 48,000 appointments across 5 hospitals</dd></div>
+          <div><dt>Pipeline</dt><dd>Messy export &rarr; Python cleaning (22 logged fixes) &rarr; PostgreSQL star schema (18 queries) &rarr; Streamlit (7 pages) + Power BI kit</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/healthcare-patient-analytics" target="_blank" rel="noopener">github.com/sakter2618-maker/healthcare-patient-analytics &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn btn-c" href="/healthcare/" target="_blank" rel="noopener">View dashboard &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Retail -->
+    <article id="retail" class="proj flip" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
+      <div class="vis">
+        <figure class="shot"><img src="images/retail.jpg" alt="Retail & E-commerce Sales Analytics dashboard — Executive Overview page"><figcaption>Live Streamlit dashboard · Executive Overview</figcaption></figure>
+      </div>
+      <div class="info">
+        <span class="tagline">Data analytics · Python · SQL</span>
+        <h3>Retail &amp; E-commerce Sales Analytics</h3>
+        <div class="outcome"><b>&minus;33%</b><span>orders in 2026 while order value held steady: a traffic problem, not pricing</span></div>
+        <p class="sum">An end-to-end analysis of 30 months of retail orders. Raw CSVs go in; a clean star-schema model, a five-page interactive Python dashboard and three business recommendations come out.</p>
+        <h5>What I found</h5>
+        <ul class="pts">
+          <li>Orders fell 33% in 2026 while order value held steady, so the problem is traffic, not pricing</li>
+          <li>Deep discounts erase profit: margin drops from 31% to 1% above a 20% discount</li>
+          <li>14.4% of potential sales leak through cancellations, returns and failed payments</li>
+        </ul>
+        <h5>What I did</h5>
+        <ul class="pts">
+          <li>Audited and cleaned the raw data in Python: 120 duplicates removed, missing values fixed, city names standardised</li>
+          <li>Loaded it into PostgreSQL and answered 12 business questions in SQL</li>
+          <li>Built a 5-page dashboard in Streamlit and Plotly with month, region, category and segment filters</li>
+          <li>Cross-checked every key number three ways (by hand, pandas and SQL) before reporting it</li>
+        </ul>
+        <h5>Tools</h5>
+        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">Streamlit</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Practice e-commerce dataset (synthetic): 50,120 orders, 10,000 customers, 50,000 payments over 30 months</dd></div>
+          <div><dt>Pipeline</dt><dd>Raw CSV &rarr; Python cleaning &rarr; PostgreSQL star schema (12 queries) &rarr; Streamlit (5 pages) &middot; rebuilt in Power BI</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/retail-sales-analytics" target="_blank" rel="noopener">github.com/sakter2618-maker/retail-sales-analytics &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
+        <div class="links">
+                    <a class="btn btn-c" href="/retail/" target="_blank" rel="noopener">View dashboard &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SEO agent -->
+    <article id="seo" class="proj" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
+      <div class="vis">
+        <figure class="shot"><img src="images/seo_agent.jpg" alt="n8n workflow of the SEO Growth Agent — weekly Search Console email report"><figcaption>Real n8n workflow running on my VPS</figcaption></figure>
+      </div>
+      <div class="info">
+        <span class="tagline">AI automation · n8n</span>
+        <h3>Website SEO &amp; E-commerce Growth Agent</h3>
+        <div class="outcome"><b>27</b><span>n8n nodes in an agent that audits any authorized website daily and e-mails a weekly report</span></div>
+        <p class="sum">A reusable n8n agent that audits any website I am authorized to work on. It checks SEO and page speed every day, saves true data to Google Sheets, emails a weekly report and proposes fixes as pull requests for a human to approve.</p>
+        <h5>What I did</h5>
+        <ul class="pts">
+          <li>Built a 27-node n8n workflow where the target website is a single setting, so it works for any site</li>
+          <li>Connected Google PageSpeed Insights and added sitemap checks, including sites that live in a subfolder</li>
+          <li>Saved every finding with the exact URLs it affects, so the report is something you can act on</li>
+          <li>Added an error-handler workflow and a weekly email report</li>
+          <li>Tested it end to end on my own demo store before pointing it at a real business</li>
+        </ul>
+        <h5>Tools</h5>
+        <div class="chips"><span class="chip">n8n</span><span class="chip">PageSpeed Insights API</span><span class="chip">Google Sheets</span><span class="chip">Gmail</span><span class="chip">GitHub</span><span class="chip">VPS hosting</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Live checks on my own demo store: Google PageSpeed Insights, sitemaps and on-page SEO</dd></div>
+          <div><dt>Pipeline</dt><dd>n8n schedule &rarr; PageSpeed API + sitemap checks &rarr; Google Sheets &rarr; Gmail report &rarr; fix proposals as GitHub pull requests</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/n8n-seo-growth-agent" target="_blank" rel="noopener">github.com/sakter2618-maker/n8n-seo-growth-agent &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
+        <div class="links">
+                    <a class="btn btn-c" href="/seo-demo/" target="_blank" rel="noopener">View demo store &rarr;</a>
+        </div>
+      </div>
+    </article>
+
 
   </div>
 </section>
