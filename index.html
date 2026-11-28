@@ -368,10 +368,10 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><strong>7</strong><span>end-to-end projects shipped</span></div>
+    <div class="stat"><strong>8</strong><span>end-to-end projects shipped</span></div>
     <div class="stat"><strong>5</strong><span>live interactive dashboards</span></div>
-    <div class="stat"><strong>2</strong><span>AI automation agents</span></div>
-    <div class="stat"><strong>340K+</strong><span>rows cleaned &amp; analysed</span></div>
+    <div class="stat"><strong>3</strong><span>AI automation agents</span></div>
+    <div class="stat"><strong>400K+</strong><span>rows cleaned &amp; analysed</span></div>
   </div>
 </div>
 
@@ -408,14 +408,14 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
 
 <section class="block" id="projects">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p>Seven end-to-end projects: five live dashboards and two AI agents. The three strongest for each target role are first.</p></div>
+    <div class="head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p>Eight end-to-end projects: five live dashboards and three AI agents. The three strongest for each target role are first.</p></div>
 
     <div class="featured">
       <a class="feat" href="#auto" style="--c:#60A5FA;--tint:rgba(37,99,235,.28)"><span class="role">For Data Analyst &middot; BI &middot; Automotive</span><span class="nm">🚗 Automotive Supply Chain &amp; Quality Analytics</span><span class="big">57.8%</span><span class="what">on-time delivery from the worst supplier vs a 95% target, and $16.3M lost to poor supply</span><span class="go">See project <span>&darr;</span></span></a>
       <a class="feat" href="#bank" style="--c:#22D3EE;--tint:rgba(34,211,238,.22)"><span class="role">For Financial Data Analyst &middot; Risk</span><span class="nm">🏦 Banking &amp; Insurance Risk Analytics</span><span class="big">61%</span><span class="what">default rate in a hidden borrower segment; a default model and 0&ndash;100 risk score</span><span class="go">See project <span>&darr;</span></span></a>
       <a class="feat" href="#oms" style="--c:#A78BFA;--tint:rgba(108,92,231,.3)"><span class="role">For Product Manager &middot; Product Analyst</span><span class="nm">📦 OrderPulse &middot; Order Management</span><span class="big">&minus;68%</span><span class="what">out-of-stock orders in an A/B test, from a RICE-prioritized roadmap and PRD</span><span class="go">See project <span>&darr;</span></span></a>
     </div>
-    <p class="also">Hiring for AI or automation? Start with the <a href="#agent">AI Data Analyst Agent &rarr;</a></p>
+    <p class="also">Hiring for AI or automation? Start with the <a href="#agent">AI Data Analyst Agent &rarr;</a> or <a href="#dealeriq">DealerIQ sales agent &rarr;</a></p>
 
     <!-- Automotive -->
     <article id="auto" class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
@@ -550,8 +550,44 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
       </div>
     </article>
 
+    <!-- DealerIQ Automotive Sales AI Agent -->
+    <article id="dealeriq" class="proj" style="--c:#8B7CF6;--on:#fff;--tint:rgba(108,92,231,.26)">
+      <div class="vis">
+        <figure class="shot"><img src="images/dealeriq.jpg" alt="DealerIQ automotive sales AI agent — daily brief and scored open leads"><figcaption>The agent's daily brief and lead scores</figcaption></figure>
+      </div>
+      <div class="info">
+        <span class="tagline">AI agent · Automotive sales analytics</span>
+        <h3>🚘 DealerIQ <span style="font-weight:500;opacity:.7">· Automotive Sales AI Agent</span></h3>
+        <div class="outcome"><b>6&times;</b><span>higher close rate when internet leads get a reply within 5 minutes (29.8% vs 5.0% after 4 hours)</span></div>
+        <p class="sum">A sales dashboard and AI sales agent for a six-store car dealer group: where leads and gross profit are lost, and what the sales team should do today.</p>
+        <h5>What I found</h5>
+        <ul class="pts">
+          <li>Only 14% of internet leads get a reply within 5 minutes; evening and Sunday leads wait a median 145 minutes</li>
+          <li>One store replies in a median 125 minutes (others about 30) and has the lowest close rate, 11.9%</li>
+          <li>Marketplace leads cost $514 per car sold, six times the website</li>
+          <li>EVs sold within 90 days earn a small profit; after 90 days they lose about $4,000 each</li>
+        </ul>
+        <h5>What the agent does</h5>
+        <ul class="pts">
+          <li>Writes a daily brief: today&rsquo;s top actions with numbers, owner and priority</li>
+          <li>Scores every open lead 0&ndash;100 (Hot / Warm / Cold), picks the next best action and drafts the follow-up text</li>
+          <li>Answers plain-English questions with numbers and a chart; an optional Claude layer rewrites answers using only the computed facts</li>
+        </ul>
+        <h5>Tools</h5>
+        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">SQL</span><span class="chip">Lead scoring</span><span class="chip">Claude API</span><span class="chip">Streamlit</span><span class="chip">Docker</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Synthetic data for a fictional Michigan dealer group: 60,615 leads, 8,709 car sales, 922 vehicles in stock, 38 salespeople (24 months)</dd></div>
+          <div><dt>Pipeline</dt><dd>Python generator &rarr; pandas metrics &rarr; rule-based agent (intent router, lead scoring) &rarr; optional Claude rephrasing &rarr; Streamlit (6 pages) &middot; 12 SQL queries &middot; 7 tests</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/automotive-sales-ai-agent" target="_blank" rel="noopener">github.com/sakter2618-maker/automotive-sales-ai-agent &#8599;</a> &middot; SQL, Python &amp; README</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn btn-c" href="/dealeriq/" target="_blank" rel="noopener">Try the agent &rarr;</a>
+        </div>
+      </div>
+    </article>
+
     <!-- Healthcare -->
-    <article id="health" class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
+    <article id="health" class="proj flip" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
       <div class="vis">
         <figure class="shot"><img src="images/healthcare.jpg" alt="Healthcare Patient Analytics dashboard — executive overview"><figcaption>Live dashboard · Executive Overview</figcaption></figure>
       </div>
@@ -586,7 +622,7 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
     </article>
 
     <!-- Retail -->
-    <article id="retail" class="proj flip" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
+    <article id="retail" class="proj" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
       <div class="vis">
         <figure class="shot"><img src="images/retail.jpg" alt="Retail & E-commerce Sales Analytics dashboard — Executive Overview page"><figcaption>Live Streamlit dashboard · Executive Overview</figcaption></figure>
       </div>
@@ -622,7 +658,7 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
     </article>
 
     <!-- SEO agent -->
-    <article id="seo" class="proj" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
+    <article id="seo" class="proj flip" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
       <div class="vis">
         <figure class="shot"><img src="images/seo_agent.jpg" alt="n8n workflow of the SEO Growth Agent — weekly Search Console email report"><figcaption>Real n8n workflow running on my VPS</figcaption></figure>
       </div>
