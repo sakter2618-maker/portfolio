@@ -377,9 +377,9 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><strong>8</strong><span>end-to-end projects shipped</span></div>
+    <div class="stat"><strong>9</strong><span>end-to-end projects shipped</span></div>
     <div class="stat"><strong>5</strong><span>live interactive dashboards</span></div>
-    <div class="stat"><strong>3</strong><span>AI automation agents</span></div>
+    <div class="stat"><strong>4</strong><span>AI automation agents</span></div>
     <div class="stat"><strong>400K+</strong><span>rows cleaned &amp; analysed</span></div>
   </div>
 </div>
@@ -417,14 +417,14 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
 
 <section class="block" id="projects">
   <div class="wrap">
-    <div class="head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p>Eight end-to-end projects: five live dashboards and three AI agents. The three strongest for each target role are first.</p></div>
+    <div class="head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p>Nine end-to-end projects: five live dashboards and four AI agents. The three strongest for each target role are first.</p></div>
 
     <div class="featured">
       <a class="feat" href="#auto" style="--c:#60A5FA;--tint:rgba(37,99,235,.28)"><span class="role">For Data Analyst &middot; BI &middot; Automotive</span><span class="nm">🚗 Automotive Supply Chain &amp; Quality Analytics</span><span class="big">57.8%</span><span class="what">on-time delivery from the worst supplier vs a 95% target, and $16.3M lost to poor supply</span><span class="go">See project <span>&darr;</span></span></a>
       <a class="feat" href="#bank" style="--c:#22D3EE;--tint:rgba(34,211,238,.22)"><span class="role">For Financial Data Analyst &middot; Risk</span><span class="nm">🏦 Banking &amp; Insurance Risk Analytics</span><span class="big">61%</span><span class="what">default rate in a hidden borrower segment; a default model and 0&ndash;100 risk score</span><span class="go">See project <span>&darr;</span></span></a>
       <a class="feat" href="#oms" style="--c:#A78BFA;--tint:rgba(108,92,231,.3)"><span class="role">For Product Manager &middot; Product Analyst</span><span class="nm">📦 OrderPulse &middot; Order Management</span><span class="big">&minus;68%</span><span class="what">out-of-stock orders in an A/B test, from a RICE-prioritized roadmap and PRD</span><span class="go">See project <span>&darr;</span></span></a>
     </div>
-    <p class="also">Hiring for AI or automation? Start with the <a href="#agent">AI Data Analyst Agent &rarr;</a> or <a href="#dealeriq">DealerIQ sales agent &rarr;</a></p>
+    <p class="also">Hiring for AI or automation? Start with the <a href="#agent">AI Data Analyst Agent &rarr;</a>, <a href="#dealeriq">DealerIQ &rarr;</a> or <a href="#shelfsense">ShelfSense &rarr;</a></p>
 
     <!-- Automotive -->
     <article id="auto" class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
@@ -596,8 +596,43 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
       </div>
     </article>
 
+    <!-- ShelfSense Retail Insights Agent -->
+    <article id="shelfsense" class="proj flip" style="--c:#A78BFA;--on:#0B1220;--tint:rgba(139,92,246,.26)">
+      <div class="vis">
+        <figure class="shot"><img src="images/shelfsense.jpg" alt="ShelfSense retail insights agent — Executive Overview with AI-written findings"><figcaption>My Power BI design, live on the web with an AI agent</figcaption></figure>
+      </div>
+      <div class="info">
+        <span class="tagline">AI agent · Retail analytics · Power BI design</span>
+        <h3>🛍️ ShelfSense <span style="font-weight:500;opacity:.7">· Retail Insights Agent</span></h3>
+        <div class="outcome"><b>5</b><span>pages of my Power BI report rebuilt for the web, with an agent that writes the insights and recommendations from the live filters</span></div>
+        <p class="sum">I designed a 5-page retail report in Power BI, then turned it into a live AI agent: the same layout and numbers, but the &ldquo;Key Insights&rdquo; text now writes itself and changes with every filter, actions are ranked by yearly value, and managers can ask questions in plain English.</p>
+        <h5>What the agent found</h5>
+        <ul class="pts">
+          <li>Orders fell 38% in February 2026 and never recovered while order value stayed flat: a traffic problem, not pricing</li>
+          <li>7 products sell over $50K but earn under 22% margin; margin drops from 31.1% to 0.2% above a 20% discount</li>
+          <li>1,134 completed orders ($80K) were never paid: 648 failed and 486 refunded payments</li>
+        </ul>
+        <h5>What it does</h5>
+        <ul class="pts">
+          <li>Writes the Key Insights box on every page from the filtered data (in Power BI that text was typed by hand)</li>
+          <li>Ranks recommendations by estimated yearly value and writes a weekly brief for a Monday e-mail</li>
+          <li>Answers questions like &ldquo;Why did orders drop?&rdquo; with numbers, a chart and a recommendation; numbers match the Power BI report exactly (tested)</li>
+        </ul>
+        <h5>Tools</h5>
+        <div class="chips"><span class="chip">Power BI design</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Streamlit</span><span class="chip">Plotly</span><span class="chip">Claude API</span><span class="chip">Docker</span></div>
+        <dl class="tech">
+          <div><dt>Data</dt><dd>Practice retail dataset (synthetic): 49,830 order lines, 10,000 customers, 20 products, 6 categories (Jan 2024 &ndash; Jun 2026)</dd></div>
+          <div><dt>Pipeline</dt><dd>Star schema CSVs &rarr; pandas KPIs (same definitions as my DAX measures) &rarr; rule-based agent (insights, ranking, Q&amp;A) &rarr; optional Claude rephrasing &rarr; Streamlit &middot; 6 tests</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/sakter2618-maker/retail-insights-agent" target="_blank" rel="noopener">github.com/sakter2618-maker/retail-insights-agent &#8599;</a> &middot; Python &amp; README</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn btn-c" href="/shelfsense/" target="_blank" rel="noopener">Try the agent &rarr;</a>
+        </div>
+      </div>
+    </article>
+
     <!-- Healthcare -->
-    <article id="health" class="proj flip" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
+    <article id="health" class="proj" style="--c:#3B82F6;--on:#fff;--tint:rgba(37,99,235,.26)">
       <div class="vis">
         <figure class="shot"><img src="images/healthcare.jpg" alt="Healthcare Patient Analytics dashboard — executive overview"><figcaption>Live dashboard · Executive Overview</figcaption></figure>
       </div>
@@ -632,10 +667,10 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
     </article>
 
     <!-- Retail -->
-    <article id="retail" class="proj" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
+    <article id="retail" class="proj flip" style="--c:#22D3EE;--tint:rgba(34,211,238,.2)">
       <div class="vis">
         <figure class="shot"><img src="images/retail.jpg" alt="Retail & E-commerce Sales Analytics dashboard — Executive Overview page"><figcaption>Live Streamlit dashboard · Executive Overview</figcaption></figure>
-        <div class="pbi"><div class="pbi-h"><b>Power BI version</b> &middot; 5 pages I designed myself (click to enlarge)</div><div class="pbi-g"><a href="images/pbi_1.jpg" target="_blank" rel="noopener" title="Power BI · Executive Overview"><img src="images/pbi_1_t.jpg" alt="Power BI report page: Executive Overview" loading="lazy"><span>Executive Overview</span></a><a href="images/pbi_2.jpg" target="_blank" rel="noopener" title="Power BI · Sales Trend"><img src="images/pbi_2_t.jpg" alt="Power BI report page: Sales Trend" loading="lazy"><span>Sales Trend</span></a><a href="images/pbi_3.jpg" target="_blank" rel="noopener" title="Power BI · Product &amp; Category"><img src="images/pbi_3_t.jpg" alt="Power BI report page: Product &amp; Category" loading="lazy"><span>Product &amp; Category</span></a><a href="images/pbi_4.jpg" target="_blank" rel="noopener" title="Power BI · Customer Analytics"><img src="images/pbi_4_t.jpg" alt="Power BI report page: Customer Analytics" loading="lazy"><span>Customer Analytics</span></a><a href="images/pbi_5.jpg" target="_blank" rel="noopener" title="Power BI · Profit &amp; Recommendations"><img src="images/pbi_5_t.jpg" alt="Power BI report page: Profit &amp; Recommendations" loading="lazy"><span>Profit &amp; Recommendations</span></a></div></div>
+        <div class="pbi"><div class="pbi-h"><b>Power BI version</b> &middot; 5 pages I designed myself (click to enlarge) &middot; <a href="#shelfsense" style="color:var(--sky)">now live as an AI agent &rarr;</a></div><div class="pbi-g"><a href="images/pbi_1.jpg" target="_blank" rel="noopener" title="Power BI · Executive Overview"><img src="images/pbi_1_t.jpg" alt="Power BI report page: Executive Overview" loading="lazy"><span>Executive Overview</span></a><a href="images/pbi_2.jpg" target="_blank" rel="noopener" title="Power BI · Sales Trend"><img src="images/pbi_2_t.jpg" alt="Power BI report page: Sales Trend" loading="lazy"><span>Sales Trend</span></a><a href="images/pbi_3.jpg" target="_blank" rel="noopener" title="Power BI · Product &amp; Category"><img src="images/pbi_3_t.jpg" alt="Power BI report page: Product &amp; Category" loading="lazy"><span>Product &amp; Category</span></a><a href="images/pbi_4.jpg" target="_blank" rel="noopener" title="Power BI · Customer Analytics"><img src="images/pbi_4_t.jpg" alt="Power BI report page: Customer Analytics" loading="lazy"><span>Customer Analytics</span></a><a href="images/pbi_5.jpg" target="_blank" rel="noopener" title="Power BI · Profit &amp; Recommendations"><img src="images/pbi_5_t.jpg" alt="Power BI report page: Profit &amp; Recommendations" loading="lazy"><span>Profit &amp; Recommendations</span></a></div></div>
       </div>
       <div class="info">
         <span class="tagline">Data analytics · Python · SQL · Power BI</span>
@@ -670,7 +705,7 @@ footer{padding-block:40px;color:var(--dim);font-size:.85rem;display:flex;flex-wr
     </article>
 
     <!-- SEO agent -->
-    <article id="seo" class="proj flip" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
+    <article id="seo" class="proj" style="--c:#8B5CF6;--on:#fff;--tint:rgba(139,92,246,.24)">
       <div class="vis">
         <figure class="shot"><img src="images/seo_agent.jpg" alt="n8n workflow of the SEO Growth Agent — weekly Search Console email report"><figcaption>Real n8n workflow running on my VPS</figcaption></figure>
       </div>
